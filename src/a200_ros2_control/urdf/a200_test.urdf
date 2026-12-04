@@ -1,0 +1,62 @@
+
+<?xml version="1.0"?>
+
+<!-- Test URDF for Husky A200 Horizon driver.
+     This is not a physical robot model.
+     Do not use for navigation or odometry. -->
+
+<robot name="a200_horizon_test">
+
+  <!-- Links -->
+  <link name="base_link"/>
+  <link name="left_track_link"/>
+  <link name="right_track_link"/>
+
+  <!-- Physical joints -->
+  <joint name="left_track_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_track_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="right_track_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_track_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ROS 2 Control -->
+  <ros2_control name="A200HorizonSystem" type="system">
+
+    <hardware>
+      <plugin>a200_ros2_control/A200HardwareInterface</plugin>
+
+      <param name="port">/dev/clearpath/prolific</param>
+      <param name="enable_motion">true</param>
+      <param name="max_output_percent">70</param>
+      <param name="encoder0_is_left">true</param>
+    </hardware>
+
+    <!-- Left track -->
+    <joint name="left_track_joint">
+      <command_interface name="output_percent"/>
+
+      <state_interface name="encoder_travel"/>
+      <state_interface name="encoder_speed"/>
+      <state_interface name="current"/>
+    </joint>
+
+    <!-- Right track -->
+    <joint name="right_track_joint">
+      <command_interface name="output_percent"/>
+
+      <state_interface name="encoder_travel"/>
+      <state_interface name="encoder_speed"/>
+      <state_interface name="current"/>
+    </joint>
+
+  </ros2_control>
+
+</robot>

@@ -1,0 +1,19 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 20
+
+    hardware_components_initial_state:
+      inactive:
+        - A200HorizonSystem
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    a200_safe_controller:
+      type: a200_safe_controller/A200SafeController
+
+a200_safe_controller:
+  ros__parameters:
+    command_timeout: 1.0
+    max_output_percent: 30.0
+    max_ramp_seconds: 30.0

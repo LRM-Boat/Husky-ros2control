@@ -1,0 +1,7 @@
+<library path="a200_safe_controller">
+  <class name="a200_safe_controller/A200SafeController"
+         type="a200_safe_controller::A200SafeController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Dual-track percent output ramp with ROS command timeout.</description>
+  </class>
+</library>

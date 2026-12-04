@@ -1,0 +1,7 @@
+<library path="a200_hardware">
+  <class name="a200_ros2_control/A200HardwareInterface"
+         type="a200_ros2_control::A200HardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Husky A200 Horizon hardware system.</description>
+  </class>
+</library>
